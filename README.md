@@ -7,11 +7,16 @@ The library is fully self-contained: it owns its i18n dictionaries (`vi` / `en`)
 ## Install
 
 ```bash
-# from git
+# from git (npm runs the library build through the "prepare" script)
 npm install github:min3rd/open-office-webapp
 
-# or from a local clone
-npm install /path/to/open-office-webapp
+# or build from a local clone and install the packed tarball
+git clone https://github.com/min3rd/open-office-webapp.git
+cd open-office-webapp
+npm install
+npm run build
+npm pack
+npm install ./open-office-webapp-1.0.0.tgz
 ```
 
 Peer dependencies: Angular `>=22 <23` (`@angular/common`, `@angular/core`, `@angular/elements`, `@angular/platform-browser`) and `rxjs ^7.8`.

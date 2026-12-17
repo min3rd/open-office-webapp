@@ -50,6 +50,7 @@
     "generate:i18n": "node scripts/generate-i18n.mjs",
     "prebuild": "npm run generate:i18n",
     "build": "node scripts/build.mjs",
+    "prepare": "node scripts/build.mjs",
     "pretypecheck": "npm run generate:i18n",
     "typecheck": "node node_modules/typescript/bin/tsc -p tsconfig.lib.json --noEmit",
     "prepack": "npm run build",
