@@ -1,0 +1,80 @@
+{
+  "name": "open-office-webapp",
+  "version": "1.0.0",
+  "description": "Browser-side Office web app library: DOCX/XLSX/PPTX/PDF/CSV parsers, editors, formula engine and an Angular workspace component/custom element",
+  "type": "module",
+  "license": "UNLICENSED",
+  "author": "Open Office WebApp contributors",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./public-api": {
+      "types": "./dist/public-api.d.ts",
+      "import": "./dist/public-api.js",
+      "default": "./dist/public-api.js"
+    },
+    "./engine": {
+      "types": "./dist/app/core/office/index.d.ts",
+      "import": "./dist/app/core/office/index.js",
+      "default": "./dist/app/core/office/index.js"
+    },
+    "./binary": {
+      "types": "./dist/app/core/binary/index.d.ts",
+      "import": "./dist/app/core/binary/index.js",
+      "default": "./dist/app/core/binary/index.js"
+    },
+    "./styles.css": "./dist/styles/open-office-webapp.css",
+    "./i18n/*": "./dist/i18n/*",
+    "./word-calibration/*": "./dist/word-calibration/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./dist/styles/*.css",
+    "./dist/**/*.worker.js"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "generate:i18n": "node scripts/generate-i18n.mjs",
+    "prebuild": "npm run generate:i18n",
+    "build": "node scripts/build.mjs",
+    "pretypecheck": "npm run generate:i18n",
+    "typecheck": "node node_modules/typescript/bin/tsc -p tsconfig.lib.json --noEmit",
+    "prepack": "npm run build",
+    "pack:test": "npm pack --dry-run",
+    "pretest": "node scripts/generate-i18n.mjs",
+    "test": "node scripts/run-smoke.mjs",
+    "test:entry": "node scripts/test-entry.mjs"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=22.0.0 <23",
+    "@angular/core": ">=22.0.0 <23",
+    "@angular/elements": ">=22.0.0 <23",
+    "@angular/platform-browser": ">=22.0.0 <23",
+    "rxjs": "^7.8.0"
+  },
+  "devDependencies": {
+    "@angular/common": "22.1.7",
+    "@angular/compiler": "22.1.7",
+    "@angular/compiler-cli": "22.1.7",
+    "@angular/core": "22.1.7",
+    "@angular/elements": "22.1.7",
+    "@angular/platform-browser": "22.1.7",
+    "esbuild": "^0.28.2",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "typescript": "~6.0.2"
+  }
+}
